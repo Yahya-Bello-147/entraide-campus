@@ -58,7 +58,9 @@ Next.js (TypeScript, Tailwind) · GitHub · Vercel · Supabase. Rien d'autre san
 ## Qui peut s'inscrire
 Seulement les adresses de l'école : @mail-esd.com, @mail-esp.com (étudiants), @ecole-digital.com (profs et personnel).
 Vérifié sur la page (`src/lib/auth/domaines.ts`) ET refusé par la base (`supabase/migrations/…_domaines_ecole.sql`).
-Limite connue : sans confirmation par e-mail, on ne prouve pas que la personne possède l'adresse (amélioration prévue).
+Confirmation par e-mail activée le 26 nov (retour du prof) : e-mails envoyés par **Brevo** (SMTP réglé dans Supabase ;
+la clé SMTP n'est jamais dans le code), modèles en français dans `docs/emails-supabase.md`, liens « token_hash »
+reçus par `/auth/confirmer`. Sans clic sur le lien, pas de connexion. Même chemin pour « Mot de passe oublié ».
 
 ## Aperçu pour les visiteurs (étape 3, 12 nov)
 Un visiteur non connecté voit sur l'accueil les 6 dernières annonces actives : titre, catégorie, type, prix, campus, date.

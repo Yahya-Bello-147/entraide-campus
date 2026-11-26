@@ -40,35 +40,42 @@ export default async function PageConversation({ params }: { params: Promise<{ i
   const titre = (demande.annonces as unknown as { titre: string } | null)?.titre ?? "annonce supprimée";
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-10">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-8">
+      <header className="hidden md:block">
+        <p className="titre text-3xl">Messages</p>
+        <p className="mt-1 text-gris">Tes conversations, visibles seulement par vous deux.</p>
+      </header>
       <div className="grid flex-1 gap-5 md:grid-cols-[340px_minmax(0,1fr)]">
-        <div className="carte hidden min-w-0 overflow-hidden md:block">
+        <div className="rounded-[20px] border border-ligne bg-white shadow-[0_6px_18px_rgb(142_102_184/0.08)] hidden min-w-0 overflow-hidden md:block">
           <ListeConversations userId={user.id} actifId={id} />
         </div>
 
-        <section className="carte flex min-h-[70vh] min-w-0 flex-col overflow-hidden">
-          <header className="flex items-center gap-3 border-b border-ligne px-4 py-3">
+        <section className="rounded-[20px] border border-ligne bg-white shadow-[0_6px_18px_rgb(142_102_184/0.08)] flex min-h-[70vh] min-w-0 flex-col overflow-hidden">
+          <header className="flex items-center gap-3 border-b border-ligne px-5 py-3.5">
             <Link href="/messages" aria-label="Toutes mes conversations" className="flex h-10 w-10 items-center justify-center rounded-xl text-gris hover:bg-black/5 md:hidden">
               <Icone nom="retour" taille={22} />
             </Link>
             <Avatar prenom={prenom} photo={profil?.photo as string | null | undefined} taille={42} />
             <div className="min-w-0 flex-1">
               <h1 className="truncate text-lg font-extrabold">
-                <Link href={`/etudiants/${autreId}`} className="hover:underline">
+                <Link href={`/etudiants/${autreId}`} className="text-indigo hover:underline">
                   {prenom}
                 </Link>
               </h1>
-              <Link href={`/annonces/${demande.annonce_id}`} className="block truncate text-xs font-semibold text-violet hover:underline">
-                À propos de « {titre} »
+              <Link href={`/annonces/${demande.annonce_id}`} className="block truncate text-sm font-semibold text-violet hover:underline">
+                À propos de « {titre} » →
               </Link>
             </div>
-            <span className="hidden items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600 sm:flex">
+            <span className="hidden items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-600 lg:flex">
               <Icone nom="cadenas" taille={13} />
               Privé
             </span>
+            <Link href={`/etudiants/${autreId}`} className="bouton bouton-contour hidden min-h-0 rounded-xl px-3.5 py-2 text-sm sm:inline-flex">
+              Voir son profil
+            </Link>
           </header>
 
-          <div className="flex flex-1 flex-col gap-3 bg-gray-50/70 p-4">
+          <div className="flex flex-1 flex-col gap-3 bg-[#fcf8fa] p-5">
             {(messages ?? []).length === 0 && (
               <p className="m-auto max-w-xs text-center text-sm text-gris">
                 Aucun message pour l&apos;instant. Dis bonjour à {prenom} !
@@ -79,8 +86,8 @@ export default async function PageConversation({ params }: { params: Promise<{ i
               return (
                 <div key={m.id} className={`flex flex-col ${deMoi ? "items-end" : "items-start"}`}>
                   <p
-                    className={`max-w-[85%] rounded-3xl px-4 py-2.5 break-words whitespace-pre-line shadow-sm ${
-                      deMoi ? "degrade rounded-br-md text-white" : "rounded-bl-md bg-white text-encre"
+                    className={`max-w-[85%] rounded-[18px] px-4 py-3 text-[15px] leading-relaxed break-words whitespace-pre-line sm:max-w-[65%] ${
+                      deMoi ? "degrade rounded-br-md text-white" : "rounded-bl-md border border-ligne bg-white text-encre"
                     }`}
                   >
                     {m.contenu}

@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { demanderContact } from "@/app/demandes/actions";
 import { Icone } from "@/app/icone";
-import { DecorBandeau } from "@/app/illustrations";
+import { STYLE_CATEGORIES } from "@/lib/annonces/style-categories";
 import { Avatar, PastilleCategorie, VignetteCategorie } from "@/app/ui";
 import { TYPES, type CategorieAnnonce, type TypeAnnonce } from "@/lib/annonces/valider";
 
@@ -41,38 +41,35 @@ export default async function PageEtudiant({ params }: { params: Promise<{ id: s
   const dejaDemande = new Set((mesDemandes ?? []).map((d) => d.annonce_id as string));
   const liste = (annonces ?? []) as AnnonceProfil[];
 
-  return (
-    <main className="flex flex-1 flex-col">
-      <section className="relative overflow-hidden bg-violet text-white md:rounded-b-[2.5rem] lg:m-5 lg:rounded-[2rem]">
-        <DecorBandeau />
-        <div className="relative mx-auto flex max-w-5xl flex-col gap-5 px-4 pt-8 pb-14 sm:flex-row sm:items-center sm:px-6">
-          <span className="self-start rounded-full border-4 border-white sm:self-center">
-            <Avatar prenom={prenom} photo={profil.photo as string | null} taille={112} />
-          </span>
-          <div className="min-w-0">
-            <h1 className="titre truncate text-4xl">{prenom}</h1>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {profil.campus && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-extrabold text-violet">
-                  <Icone nom="epingle" taille={14} className="text-rose" />
-                  ESP {profil.campus as string}
-                </span>
-              )}
-              <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
-                Membre depuis {formatMois.format(new Date(profil.created_at as string))}
-              </span>
-            </div>
-            {profil.presentation && (
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed break-words">« {profil.presentation as string} »</p>
-            )}
-          </div>
-        </div>
-      </section>
+  const BLOC = "rounded-[20px] border border-ligne bg-white shadow-[0_6px_18px_rgb(142_102_184/0.08)]";
 
-      <div className="mx-auto grid w-full max-w-5xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+  return (
+    // Page d'un étudiant « même style » (maquette du 26 nov) : même en-tête que « Mon profil ».
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-8">
+      <header className={`${BLOC} flex flex-wrap items-center gap-4 p-5 sm:p-6`}>
+        <span className="rounded-full border-4 border-violet/15">
+          <Avatar prenom={prenom} photo={profil.photo as string | null} taille={76} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h1 className="titre truncate text-3xl">{prenom}</h1>
+          <p className="mt-1 text-gris">
+            {profil.campus && <b className="text-violet">ESP {profil.campus as string} · </b>}
+            membre depuis {formatMois.format(new Date(profil.created_at as string))}
+          </p>
+          {profil.presentation && <p className="mt-2 max-w-2xl text-base break-words text-gray-700">« {profil.presentation as string} »</p>}
+        </div>
+        {estMoi && (
+          <Link href="/profil" className="bouton bouton-principal rounded-xl">
+            <Icone nom="crayon" taille={18} />
+            Modifier mon profil
+          </Link>
+        )}
+      </header>
+
+      <div className="grid items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-5">
-          <section className="carte p-5">
-            <h2 className="mb-3 text-sm font-extrabold tracking-wider text-indigo uppercase">Ses compétences</h2>
+          <section className={`${BLOC} p-5`}>
+            <h2 className="mb-3 text-lg font-extrabold">{estMoi ? "Mes compétences" : "Ses compétences"}</h2>
             {competences.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
                 {competences.map((c) => (
@@ -82,56 +79,58 @@ export default async function PageEtudiant({ params }: { params: Promise<{ id: s
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-gris">Pas encore de compétences indiquées.</p>
+              <p className="text-gray-600">Pas encore de compétences indiquées.</p>
             )}
           </section>
-          {estMoi ? (
-            <Link href="/profil" className="bouton bouton-principal">
-              <Icone nom="crayon" taille={18} />
-              Modifier mon profil
-            </Link>
-          ) : (
-            <p className="carte flex items-start gap-3 bg-violet/5 p-5 text-sm leading-relaxed">
+          {!estMoi && (
+            <p className={`${BLOC} flex items-start gap-3 bg-violet/5 p-5 text-sm leading-relaxed`}>
               <Icone nom="cadenas" taille={20} className="mt-0.5 shrink-0 text-violet" />
               Ses coordonnées restent cachées. Elles apparaissent seulement quand {prenom} accepte ta demande de contact.
             </p>
           )}
         </div>
 
-        <section className="carte min-w-0 p-5">
-          <h2 className="mb-4 text-sm font-extrabold tracking-wider text-indigo uppercase">
-            {estMoi ? "Mes annonces" : "Ses annonces"}
-          </h2>
+        <section className="min-w-0">
+          <h2 className="mb-3 text-lg font-extrabold">{estMoi ? "Mes annonces" : "Ses annonces"}</h2>
           {liste.length === 0 ? (
-            <p className="text-sm text-gris">Aucune annonce en ce moment.</p>
+            <p className={`${BLOC} p-5 text-gray-600`}>Aucune annonce en ce moment.</p>
           ) : (
-            <ul className="flex flex-col gap-3">
-              {liste.map((a) => (
-                <li key={a.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-ligne p-3">
-                  <VignetteCategorie categorie={a.categorie} taille={46} />
-                  <Link href={`/annonces/${a.id}`} className="min-w-0 flex-1 hover:text-indigo">
-                    <span className="block font-bold break-words">{a.titre}</span>
-                    <span className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-gris">
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {liste.map((a) => {
+                const style = STYLE_CATEGORIES[a.categorie];
+                return (
+                  <li key={a.id} className={`${BLOC} carte-3d relative flex flex-col overflow-hidden`}>
+                    <div className="flex items-center gap-3 px-4 py-3" style={{ background: style.pastille.background }}>
+                      <VignetteCategorie categorie={a.categorie} taille={40} />
                       <PastilleCategorie categorie={a.categorie} />
-                      {TYPES[a.type]}
-                      {a.prix !== null && ` · ${formatPrix.format(a.prix)}`}
-                    </span>
-                  </Link>
-                  {!estMoi &&
-                    (dejaDemande.has(a.id) ? (
-                      <Link href="/demandes" className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-bold text-gray-700">
-                        Demande envoyée
+                      {a.prix !== null && (
+                        <span className="ml-auto rounded-xl bg-white px-2.5 py-1 font-extrabold shadow-sm">{formatPrix.format(a.prix)}</span>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col gap-3 p-4">
+                      <Link href={`/annonces/${a.id}`} className="font-bold break-words after:absolute after:inset-0 hover:text-indigo">
+                        {a.titre}
                       </Link>
-                    ) : (
-                      <form action={demanderContact}>
-                        <input type="hidden" name="annonceId" value={a.id} />
-                        <button type="submit" className="rounded-full bg-rose px-3.5 py-2 text-xs font-bold text-white hover:brightness-110">
-                          Demander le contact
-                        </button>
-                      </form>
-                    ))}
-                </li>
-              ))}
+                      <div className="relative z-10 mt-auto flex items-center justify-between gap-2">
+                        <span className="text-sm text-gray-600">{TYPES[a.type]}</span>
+                        {!estMoi &&
+                          (dejaDemande.has(a.id) ? (
+                            <Link href="/demandes?onglet=envoyees" className="rounded-xl bg-gray-100 px-3 py-1.5 text-xs font-bold text-gray-700">
+                              Demande envoyée
+                            </Link>
+                          ) : (
+                            <form action={demanderContact}>
+                              <input type="hidden" name="annonceId" value={a.id} />
+                              <button type="submit" className="rounded-xl bg-rose px-3 py-1.5 text-sm font-bold text-white hover:brightness-110">
+                                Contacter
+                              </button>
+                            </form>
+                          ))}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>
