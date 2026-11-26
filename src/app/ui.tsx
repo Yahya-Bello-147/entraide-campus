@@ -3,7 +3,7 @@ import { Icone } from "./icone";
 import { STYLE_CATEGORIES } from "@/lib/annonces/style-categories";
 import { CATEGORIES, type CategorieAnnonce } from "@/lib/annonces/valider";
 import { urlPhoto } from "@/lib/profil/photo";
-import { GlyphCategorie } from "./icones-categories";
+import Image from "next/image";
 
 // Couleurs d'avatar, choisies d'après le prénom (toujours la même pour une personne).
 const COULEURS_AVATAR = [
@@ -58,26 +58,24 @@ export function PastilleCategorie({ categorie }: { categorie: CategorieAnnonce }
 }
 
 // Tuile de catégorie « style appli » : dégradé, reflet en haut, ombre colorée et dessin plein en blanc.
+// Tuile de catégorie (retour du prof du 26 nov : « de vraies icônes ») : un objet 3D réaliste
+// (Microsoft Fluent, licence MIT, voir public/categories/LICENCE.txt) sur un fond pastel de la couleur de la catégorie.
 export function VignetteCategorie({ categorie, taille = 54 }: { categorie: CategorieAnnonce; taille?: number }) {
   const style = STYLE_CATEGORIES[categorie];
-  const rayon = Math.round(taille * 0.31);
+  const image = Math.round(taille * 0.74);
   return (
     <span
       aria-hidden="true"
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden"
+      className="inline-flex shrink-0 items-center justify-center"
       style={{
         width: taille,
         height: taille,
-        borderRadius: rayon,
-        backgroundImage: style.vignette,
-        boxShadow: `0 ${Math.round(taille / 6)}px ${Math.round(taille / 3)}px ${style.accent}55, inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -3px 0 rgb(0 0 0 / 0.12)`,
+        borderRadius: Math.round(taille * 0.31),
+        background: style.pastille.background,
+        boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.04)",
       }}
     >
-      <span
-        className="absolute inset-x-[5%] top-[5%] h-1/2 bg-gradient-to-b from-white/35 to-white/0"
-        style={{ borderRadius: `${rayon}px ${rayon}px ${rayon * 2}px ${rayon * 2}px` }}
-      />
-      <GlyphCategorie categorie={categorie} taille={Math.round(taille * 0.56)} accent={style.accent} />
+      <Image src={`/categories/${categorie}.png`} alt="" width={image} height={image} />
     </span>
   );
 }

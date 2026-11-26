@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { repondreDemande } from "./demandes/actions";
 import { Icone, type NomIcone } from "./icone";
 import { Avatar, PastilleCategorie, VignetteCategorie } from "./ui";
+import { IconeMenu, type NomIconeMenu } from "./icone-menu";
 import { TYPES, type CategorieAnnonce, type TypeAnnonce } from "@/lib/annonces/valider";
 import { meilleuresCorrespondances } from "@/lib/annonces/correspondance";
 import { CAMPUS, photoCampus } from "@/lib/campus";
@@ -448,10 +449,10 @@ async function TableauDeBord({ userId }: { userId: string }) {
       </header>
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicateur couleur="bg-violet/15" valeur={actives} libelle={actives > 1 ? "annonces actives" : "annonce active"} />
-        <Indicateur couleur="bg-rose/15" valeur={nbDemandes} libelle={nbDemandes > 1 ? "demandes à traiter" : "demande à traiter"} />
-        <Indicateur couleur="bg-bleu/15" valeur={conversations.length} libelle={conversations.length > 1 ? "contacts" : "contact"} />
-        <Indicateur couleur="bg-succes/15" valeur={pourvues} libelle={pourvues > 1 ? "pourvues ou vendues" : "pourvue ou vendue"} />
+        <Indicateur couleur="bg-violet/15 text-violet" icone="annonces" valeur={actives} libelle={actives > 1 ? "annonces actives" : "annonce active"} />
+        <Indicateur couleur="bg-rose/15 text-rose" icone="demandes" valeur={nbDemandes} libelle={nbDemandes > 1 ? "demandes à traiter" : "demande à traiter"} />
+        <Indicateur couleur="bg-bleu/15 text-bleu" icone="messages" valeur={conversations.length} libelle={conversations.length > 1 ? "contacts" : "contact"} />
+        <Indicateur couleur="bg-succes/15 text-succes" icone="pourvue" valeur={pourvues} libelle={pourvues > 1 ? "pourvues ou vendues" : "pourvue ou vendue"} />
       </dl>
 
       {!(prenom && campus) && (
@@ -594,10 +595,12 @@ async function TableauDeBord({ userId }: { userId: string }) {
   );
 }
 
-function Indicateur({ couleur, valeur, libelle }: { couleur: string; valeur: number; libelle: string }) {
+function Indicateur({ couleur, icone, valeur, libelle }: { couleur: string; icone: NomIconeMenu; valeur: number; libelle: string }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-ligne bg-white px-4 py-3 shadow-[0_4px_12px_rgb(142_102_184/0.06)]">
-      <span className={`h-7 w-7 shrink-0 rounded-lg ${couleur}`} aria-hidden="true" />
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${couleur}`} aria-hidden="true">
+        <IconeMenu nom={icone} taille={20} />
+      </span>
       <dd className="text-xl font-extrabold">{valeur}</dd>
       <dt className="text-sm font-semibold text-gray-600">{libelle}</dt>
     </div>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { demanderContact } from "@/app/demandes/actions";
 import { Icone } from "@/app/icone";
+import { IconeMenu } from "@/app/icone-menu";
 import { Avatar, EtatVide, VignetteCategorie } from "@/app/ui";
 import { STYLE_CATEGORIES } from "@/lib/annonces/style-categories";
 import { CATEGORIES, TYPES, type CategorieAnnonce, type TypeAnnonce } from "@/lib/annonces/valider";
@@ -220,8 +221,8 @@ export default async function PageAnnonces({
       {/* Ligne 2 : les catégories, en tuiles de même taille. */}
       <nav aria-label="Catégorie" className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pt-1 pb-3 sm:mx-0 sm:px-0">
         <TuileCategorie href={lien({ categorie: "" })} actif={!filtreCategorie} libelle="Toutes">
-          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-violet to-rose text-white shadow-[0_8px_16px_rgb(142_102_184/0.35)]">
-            <Icone nom="grille" taille={22} />
+          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-violet/15 text-violet">
+            <IconeMenu nom="annonces" taille={26} />
           </span>
         </TuileCategorie>
         {(Object.keys(CATEGORIES) as CategorieAnnonce[]).map((c) => (

@@ -43,13 +43,16 @@
   « Photo : ESP » ; Nantes recadrée sans l'employée, Lille sans le bandeau). Accord écrit de l'école demandé par Yahya ;
   en cas de refus, remettre les dessins (`MonumentCampus` dans `illustrations.tsx`).
 - Police Plus Jakarta Sans partout. Une couleur + une icône par catégorie
-  (`src/lib/annonces/style-categories.ts`). Icônes maison au trait (`src/app/icone.tsx`), pas d'emoji.
+  (`src/lib/annonces/style-categories.ts`). Catégories (26 nov, retour du prof « de vraies icônes ») : objets 3D réalistes
+  Microsoft Fluent (licence MIT, `public/categories/`) sur tuile pastel ; menu : icônes Phosphor « deux tons » (MIT,
+  `src/app/icone-menu.tsx`) ; ailleurs, icônes maison au trait (`src/app/icone.tsx`).
 - Navigation : connecté, barre verticale violette à gauche sur ordinateur (≥ 1024 px, bouton « Publier » rose) ;
   barre d'onglets en bas sur téléphone et tablette. Pas connecté : barre du haut transparente (la vague passe derrière).
 - Accueil « version pro » (19 nov, retour du prof) : logo officiel « ESP. » dans son propre cadre (jamais mêlé aux
   annonces, `public/esp-logo-nouveau.png`), grand titre, chiffres réels, scène 3D de cartes qui flottent (CSS, grand écran),
   2 bandes de texte qui défilent ; animations coupées si « réduire les animations » (`globals.css`).
-- Refusés : bleu marine (remplacé), illustrations 3D façon emojis.
+- Refusés : bleu marine (remplacé), grandes illustrations 3D façon emojis (seules les petites icônes de catégories
+  sont en 3D, choisies sur maquette le 26 nov).
 - Composants communs : `src/app/ui.tsx` (Avatar, PastilleCategorie, VignetteCategorie, TitrePage, EtatVide).
 
 ## Outils

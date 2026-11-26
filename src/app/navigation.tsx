@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { deconnexion } from "@/app/auth/actions";
-import { Icone, type NomIcone } from "./icone";
+import { Icone } from "./icone";
+import { IconeMenu, type NomIconeMenu } from "./icone-menu";
 import { DecorMenu } from "./illustrations";
 import { Logo } from "./logo";
 import { Avatar } from "./ui";
 
-type Lien = { href: string; libelle: string; icone: NomIcone; pastille?: number };
+type Lien = { href: string; libelle: string; icone: NomIconeMenu; pastille?: number };
 
 function estActif(chemin: string, href: string) {
   if (chemin === "/annonces/nouvelle") return false; // c'est le bouton ＋ « Publier » qui est en avant
@@ -40,10 +41,10 @@ export function Navigation({
   const chemin = usePathname();
   const liens: Lien[] = [
     { href: "/", libelle: "Accueil", icone: "accueil" },
-    { href: "/matchs", libelle: "Matchs", icone: "etincelles" },
-    { href: "/annonces", libelle: "Annonces", icone: "grille" },
-    { href: "/demandes", libelle: "Demandes", icone: "boite", pastille: demandesEnAttente },
-    { href: "/messages", libelle: "Messages", icone: "message" },
+    { href: "/matchs", libelle: "Matchs", icone: "matchs" },
+    { href: "/annonces", libelle: "Annonces", icone: "annonces" },
+    { href: "/demandes", libelle: "Demandes", icone: "demandes", pastille: demandesEnAttente },
+    { href: "/messages", libelle: "Messages", icone: "messages" },
   ];
   const profilActif = estActif(chemin, "/profil");
 
@@ -76,7 +77,7 @@ export function Navigation({
                   actif ? "bg-white/20 text-white" : "text-white/80 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Icone nom={l.icone} taille={20} />
+                <IconeMenu nom={l.icone} taille={22} />
                 {l.libelle}
                 {l.pastille ? (
                   <span className="ml-auto flex h-5.5 min-w-5.5 items-center justify-center rounded-full bg-or px-1.5 text-xs font-extrabold text-encre">
@@ -121,7 +122,7 @@ export function Navigation({
               type="submit"
               className="flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/20"
             >
-              <Icone nom="sortie" taille={17} />
+              <IconeMenu nom="sortie" taille={18} />
               Se déconnecter
             </button>
           </form>
@@ -137,7 +138,7 @@ export function Navigation({
               aria-label={`Demandes${demandesEnAttente ? ` (${demandesEnAttente} en attente)` : ""}`}
               className="relative flex h-10 w-10 items-center justify-center rounded-xl text-gris hover:bg-black/5"
             >
-              <Icone nom="cloche" taille={21} />
+              <IconeMenu nom="demandes" taille={23} />
               <Pastille nombre={demandesEnAttente} />
             </Link>
             <Link
@@ -186,7 +187,7 @@ function LienOnglet({ lien, actif }: { lien: Lien; actif: boolean }) {
       }`}
     >
       <span className="relative">
-        <Icone nom={lien.icone} taille={22} />
+        <IconeMenu nom={lien.icone} taille={24} />
         <Pastille nombre={lien.pastille} />
       </span>
       {lien.libelle}
