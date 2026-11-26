@@ -40,6 +40,7 @@ export function Navigation({
   const chemin = usePathname();
   const liens: Lien[] = [
     { href: "/", libelle: "Accueil", icone: "accueil" },
+    { href: "/matchs", libelle: "Matchs", icone: "etincelles" },
     { href: "/annonces", libelle: "Annonces", icone: "grille" },
     { href: "/demandes", libelle: "Demandes", icone: "boite", pastille: demandesEnAttente },
     { href: "/messages", libelle: "Messages", icone: "message" },
@@ -154,6 +155,7 @@ export function Navigation({
         aria-label="Menu principal"
         className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl bg-white/90 px-1 py-2 shadow-[0_10px_30px_rgb(17_24_39/0.14)] backdrop-blur-md lg:hidden"
       >
+        {/* Téléphone : Accueil, Matchs, ＋, Annonces, Messages (Demandes est sur la cloche en haut). */}
         {liens.slice(0, 2).map((l) => (
           <LienOnglet key={l.href} lien={l} actif={estActif(chemin, l.href)} />
         ))}
@@ -164,9 +166,11 @@ export function Navigation({
         >
           <Icone nom="plus" taille={26} epaisseur={2.5} />
         </Link>
-        {liens.slice(2).map((l) => (
-          <LienOnglet key={l.href} lien={l} actif={estActif(chemin, l.href)} />
-        ))}
+        {liens
+          .filter((l) => l.href === "/annonces" || l.href === "/messages")
+          .map((l) => (
+            <LienOnglet key={l.href} lien={l} actif={estActif(chemin, l.href)} />
+          ))}
       </nav>
     </>
   );

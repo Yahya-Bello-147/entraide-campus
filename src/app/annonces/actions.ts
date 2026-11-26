@@ -83,7 +83,8 @@ export async function publierAnnonce(_etat: EtatPublication, formData: FormData)
   if (error) return { erreur: "L'annonce n'a pas pu être publiée. Réessaie dans un instant.", valeurs: controle.valeurs };
 
   revalidatePath("/annonces");
-  redirect("/annonces");
+  // Juste après la publication : direction « Matchs », pour trouver tout de suite qui peut aider ou être aidé.
+  redirect("/matchs?publiee=1");
 }
 
 // Modifier : seul l'auteur peut (la base le garantit). Si ce n'est pas le sien, rien n'est modifié.

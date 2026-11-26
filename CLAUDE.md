@@ -76,6 +76,12 @@ Le nombre d'annonces actives passe aussi par une fonction limitée : `nombre_ann
 - Page profil d'un étudiant `/etudiants/[id]` (connectés seulement) : photo, campus, présentation, compétences,
   annonces actives. Jamais ses coordonnées. Le prénom est un lien vers cette page (annonces, demandes, messages).
 
+## Matchs (26 nov, retour du prof « pousser les autres propositions »)
+- Page `/matchs` : une carte à la fois (passer ← / ça m'intéresse →, clavier ou glisser), score de compatibilité
+  0–99 et raisons lisibles, calculés sans IA dans `src/lib/annonces/matchs.ts` (palier 3 + besoin + campus + nouveauté).
+- « Ça m'intéresse » = même demande de contact sécurisée, avec confirmation avant envoi. Cartes passées gardées
+  seulement dans le navigateur. Après une publication, l'étudiant arrive sur ses matchs. Tests `matchs.test.mjs`.
+
 ## Super admin (26 nov, retour du prof)
 - Page `/admin` : chiffres d'ensemble seulement (inscrits, annonces, demandes, messages, campus, catégories, courbe par jour).
   Jamais d'e-mail, de nom, de coordonnées ni de contenu de message.

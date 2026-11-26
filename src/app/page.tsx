@@ -560,7 +560,7 @@ async function TableauDeBord({ userId }: { userId: string }) {
           )}
         </Bloc>
 
-        <Bloc titre="Tu peux aider">
+        <Bloc titre="Tu peux aider" lien={{ href: "/matchs", texte: "Voir mes matchs →" }}>
           <div className="flex flex-1 flex-col px-5 pb-5">
             {mesCompetences.length === 0 ? (
               <>

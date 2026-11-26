@@ -39,3 +39,24 @@ export async function repondreDemande(formData: FormData) {
   revalidatePath("/", "layout"); // tableau de bord et pastille du menu
   revalidatePath("/annonces");
 }
+
+export type ResultatMatch = { ok?: true; erreur?: string; profilIncomplet?: true };
+
+// « Ça m'intéresse » dans Matchs : même demande de contact, mais on reste sur la page (pas de redirection).
+// La base remplit toujours le destinataire et refuse doublons, annonces pourvues et demandes à soi-même.
+export async function demanderContactDepuisMatch(annonceId: string): Promise<ResultatMatch> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { erreur: "Ta session a expiré. Reconnecte-toi." };
+  if (!(await aUnProfilComplet(supabase, user.id))) return { profilIncomplet: true };
+  if (!/^[0-9a-f-]{36}$/.test(annonceId)) return { erreur: "Annonce introuvable." };
+
+  const { error } = await supabase.from("demandes_contact").insert({ annonce_id: annonceId });
+  if (error) return { erreur: "La demande n'a pas pu être envoyée (déjà envoyée, ou annonce plus disponible)." };
+
+  revalidatePath("/demandes");
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
