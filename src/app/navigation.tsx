@@ -30,10 +30,12 @@ export function Navigation({
   demandesEnAttente,
   prenom,
   photo,
+  estAdmin,
 }: {
   demandesEnAttente: number;
   prenom: string | null;
   photo: string | null;
+  estAdmin: boolean;
 }) {
   const chemin = usePathname();
   const liens: Lien[] = [
@@ -83,6 +85,18 @@ export function Navigation({
               </Link>
             );
           })}
+          {estAdmin && (
+            <Link
+              href="/admin"
+              aria-current={estActif(chemin, "/admin") ? "page" : undefined}
+              className={`mt-3 flex items-center gap-3 rounded-2xl border-t border-white/20 px-4 py-3 font-semibold transition-colors ${
+                estActif(chemin, "/admin") ? "bg-white/20 text-white" : "text-white/80 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              <span className="rounded-md bg-or px-1.5 py-0.5 text-[11px] font-extrabold text-encre">ADMIN</span>
+              Super admin
+            </Link>
+          )}
         </nav>
 
         <div className="relative mt-auto flex flex-col gap-3 border-t border-white/20 pt-4">

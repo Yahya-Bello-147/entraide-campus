@@ -39,13 +39,15 @@ export async function EnTete() {
   }
 
   // Pastille : nombre de demandes reçues qui attendent une réponse.
-  const [{ count }, { data: profil }] = await Promise.all([
+  // est_admin() : vérifié par la base ; le bouton « Super admin » n'existe que pour l'admin.
+  const [{ count }, { data: profil }, { data: estAdmin }] = await Promise.all([
     supabase
       .from("demandes_contact")
       .select("id", { count: "exact", head: true })
       .eq("destinataire_id", user.id)
       .eq("statut", "en_attente"),
     supabase.from("profils").select("prenom, photo").eq("id", user.id).maybeSingle(),
+    supabase.rpc("est_admin"),
   ]);
 
   return (
@@ -53,6 +55,7 @@ export async function EnTete() {
       demandesEnAttente={count ?? 0}
       prenom={(profil?.prenom as string | undefined) ?? null}
       photo={(profil?.photo as string | null | undefined) ?? null}
+      estAdmin={estAdmin === true}
     />
   );
 }

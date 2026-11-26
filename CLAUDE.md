@@ -74,6 +74,14 @@ Le nombre d'annonces actives passe aussi par une fonction limitée : `nombre_ann
 - Page profil d'un étudiant `/etudiants/[id]` (connectés seulement) : photo, campus, présentation, compétences,
   annonces actives. Jamais ses coordonnées. Le prénom est un lien vers cette page (annonces, demandes, messages).
 
+## Super admin (26 nov, retour du prof)
+- Page `/admin` : chiffres d'ensemble seulement (inscrits, annonces, demandes, messages, campus, catégories, courbe par jour).
+  Jamais d'e-mail, de nom, de coordonnées ni de contenu de message.
+- Table `admins` sans aucune règle (illisible et non modifiable depuis le site). `est_admin()` et `stats_admin()` :
+  security definer, la 2e refuse si la personne n'est pas admin. Pas accessibles aux visiteurs (anon retiré explicitement :
+  Supabase le donne d'office aux nouvelles fonctions). Tests `admin-rls.test.mjs`.
+- L'admin (compte de Yahya) est ajouté à la main dans Supabase, jamais écrit dans le dépôt.
+
 ## Les 3 règles d'or (toujours vraies, protégées dans la base avec la RLS)
 1. Mes coordonnées ne sont visibles qu'après mon accord.
 2. Je ne peux modifier que mes propres annonces.
