@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { AnimationIA, ETAPES_CV } from "@/app/animation-ia";
 import { analyserCV, validerCompetences } from "./competences-actions";
 import { Icone } from "@/app/icone";
 
@@ -27,6 +28,7 @@ export function ProfilIA({ competencesActuelles }: { competencesActuelles: strin
           <Icone nom="etincelles" taille={18} />
           {analyseEnCours ? "L'IA lit ton CV…" : "Proposer mes compétences"}
         </button>
+        {analyseEnCours && <AnimationIA etapes={ETAPES_CV} />}
         {analyse.erreur && (
           <p role="alert" className="alerte-erreur">
             {analyse.erreur}

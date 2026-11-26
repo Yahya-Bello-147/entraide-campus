@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { AnimationIA, ETAPES_REDACTION, ETAPES_VERIFICATION } from "@/app/animation-ia";
 import { proposerAnnonce, publierAnnonce, type EtatPublication, type EtatRedaction } from "../actions";
 import { Icone } from "@/app/icone";
 import { VignetteCategorie } from "@/app/ui";
@@ -61,6 +62,7 @@ export function FormulaireAnnonce({
             <Icone nom="etincelles" taille={17} />
             {redactionEnCours ? "L'assistant rédige…" : "Rédiger avec l'assistant"}
           </button>
+          {redactionEnCours && <AnimationIA etapes={ETAPES_REDACTION} />}
           {redaction.erreur && (
             <p role="alert" className="alerte-erreur">
               {redaction.erreur}
@@ -179,6 +181,7 @@ export function FormulaireAnnonce({
           </div>
         )}
 
+        {enCours && <AnimationIA etapes={ETAPES_VERIFICATION} />}
         <button type="submit" disabled={enCours} className="bouton bouton-principal w-full py-3.5 text-base">
           {enCours ? "Vérification…" : libelleBouton}
         </button>

@@ -216,3 +216,15 @@ body {
     box-shadow: 0 26px 50px rgb(63 34 110 / 0.22);
   }
 }
+
+/* Animation « l'IA travaille » (animation-ia.tsx). */
+@keyframes ia-tourne { to { transform: rotate(360deg); } }
+@keyframes ia-halo { 0%, 100% { transform: scale(0.85); opacity: 0.2; } 50% { transform: scale(1.15); opacity: 0.4; } }
+@keyframes ia-barre { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@keyframes ia-texte { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ia-tourne { animation: ia-tourne 2.4s linear infinite; }
+  .ia-halo { animation: ia-halo 1.6s ease-in-out infinite; }
+  .ia-barre { animation: ia-barre 1.4s ease-in-out infinite; }
+  .ia-texte { animation: ia-texte 0.35s ease-out; }
+}
